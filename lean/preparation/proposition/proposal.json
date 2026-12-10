@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A poset is a set with a reflexive, transitive, antisymmetric relation.",
+      "id": "base-partial-order",
+      "lean_fragment": "∀ (P : Type u) (pOrder : PartialOrder P),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An $\\omega$-chain is a subset order-isomorphic to the natural numbers with the induced order.",
+      "id": "omega-chain-order-type",
+      "lean_fragment": "  Nonempty (ℕ ≃o C)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A partition covers the entire poset by pairwise disjoint nonempty parts.",
+      "id": "covering-partition",
+      "lean_fragment": "  ∃ D : Set (Set P), Setoid.IsPartition D ∧\n    ∀ C : Set P, C ∈ D → SalinasOmegaExtension.IsOmegaChain C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An extension of $P$ contains an induced subposet order-isomorphic to $P$.",
+      "id": "induced-extension",
+      "lean_fragment": "  Nonempty (P ↪o Q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists an extension $Q$ of $P$ admitting a partition into $\\omega$-chains",
+      "id": "candidate-admissibility",
+      "lean_fragment": "    ∃ (Q : Type v) (qOrder : PartialOrder Q),\n      @SalinasOmegaExtension.IsExtension P Q pOrder qOrder ∧\n      @SalinasOmegaExtension.OmegaPartitionable Q qOrder ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every extension $Q'$ of $P$ admitting a partition into $\\omega$-chains",
+      "id": "comparison-admissibility",
+      "lean_fragment": "        ∀ (Q' : Type w) (qOrder' : PartialOrder Q'),\n          @SalinasOmegaExtension.IsExtension P Q' pOrder qOrder' →\n          @SalinasOmegaExtension.OmegaPartitionable Q' qOrder' →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$Q$ is order-isomorphic to a subposet of $Q'$",
+      "id": "leastness-direction",
+      "lean_fragment": "Nonempty (@OrderEmbedding Q Q' qOrder.toLE qOrder'.toLE)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The three carriers may lie in independently chosen universes.",
+      "id": "independent-universe-levels",
+      "lean_fragment": "universe u v w",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cdd31c85c1339fbb86ea796210231345b41f2cc3",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the affirmative assertion for an arbitrary base and compares one admissible extension with every admissible extension by an unrestricted order embedding. The pinned TrureTuring theorem supplies a refutation.",
+      "credit": "Remi Salinas Schmeis posed Question 2.32 in arXiv:2610.29056v1, page 14, with the order conventions on page 2. The later formal refutation is credited to TrureTuring issue #23817 and its pinned Lean declaration result.",
+      "motivation": "Question 2.32 asks whether a poset has a least extension that admits a full partition into chains of order type omega. The paper motivates the question by analogy with the MacNeille completion of a poset.",
+      "statement": "Is it true that for every partially ordered set $P$ there exists an extension $Q$ of $P$ admitting a partition into $\\omega$-chains, such that for every extension $Q'$ of $P$ admitting a partition into $\\omega$-chains, $Q$ is order-isomorphic to a subposet of $Q'$?",
+      "title": "Salinas Schmeis Question 2.32 on least omega-chain-partitionable extensions"
+    },
+    "zh": {
+      "contribution": "冻结命题记录原问的肯定陈述。它对任意基偏序集要求选出一个可划分为 ω-链的扩张，并要求该扩张序嵌入每一个满足条件的扩张。固定的 TrureTuring 定理否证这个全称命题。",
+      "credit": "原问题由 Remi Salinas Schmeis 在 arXiv:2610.29056v1 第 14 页提出，偏序集及 ω-链的约定见第 2 页。后续形式化否证归于 TrureTuring 的 #23817 及固定的 Lean 声明 result。",
+      "motivation": "第 2.32 问考察每个偏序集是否有最小的可划分为 ω-链的扩张。论文以偏序集的 MacNeille 完备化为动机。",
+      "statement": "对于任意偏序集 $P$，是否存在一个可划分为 $\\omega$-链的扩张 $Q$，使得对 $P$ 的每一个可划分为 $\\omega$-链的扩张 $Q'$，$Q$ 都与 $Q'$ 的某个子偏序集序同构？",
+      "title": "Salinas Schmeis 第 2.32 问：可划分为 ω-链的最小偏序扩张"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-082922-CE37-SalinasSchmeisLeastOmegaChainExtension",
+  "review_scope": {
+    "boundary_cases": "The empty base is within scope and permits the empty partition on an empty extension. Posets with maximal elements remain eligible as bases. A nonempty finite poset itself cannot be partitioned into omega-chains.",
+    "correspondence": {
+      "conclusion": "One admissible candidate must order-embed into every admissible comparison extension. The target asks for a proof of this affirmative proposition or a proof of its negation.",
+      "correspondence": "The Lean quantifiers are universal in P, existential in Q and universal in Q prime. The same P is used in both extension predicates and the concluding OrderEmbedding has source Q and target Q prime.",
+      "definitions": "Page 2 supplies the partial-order axioms and inherited omega order type. The frozen statement specifies full partitions and reads a poset extension as an induced order copy of the base.",
+      "hypotheses": "The base may be any poset. The candidate and each admissible comparison extension must both contain the base up to induced order isomorphism and admit a covering omega-chain partition.",
+      "reviewer": "site-review-aDG0eVwg2Xgdk02PTxx8UxYDIT13HATy_0M6d6Odii0",
+      "scope": "The comparison embedding is unrestricted by the base images. The source places the question in its usual choice setting. The Lean carriers have three independent universe parameters.",
+      "source_statement": "Question 2.32 on printed and PDF page 14 asks whether every poset has an extension partitionable into omega-chains that is order-isomorphic to a subposet of each such extension of the same base."
+    },
+    "dependencies": "The positive statement uses the frozen predicates and the Mathlib order, order-map and partition definitions. Its only source-side background convention is the paper’s usual choice setting. The pinned TrureTuring result is cited separately for the negation.",
+    "domains": "The target ranges over ordered carriers in Type u, Type v and Type w, including empty, finite and infinite posets. Part orders are inherited from the carrier.",
+    "nonvacuity": "The naturals provide a partitionable example, and the pinned refutation uses a concrete nonempty base with two actual admissible comparison extensions.",
+    "preparer": "site-publication-cdd31c85c1339fbb86ea796210231345b41f2cc3",
+    "reviewer": "site-review-aDG0eVwg2Xgdk02PTxx8UxYDIT13HATy_0M6d6Odii0",
+    "source_sha256": "ebebc26556b72990ad187763a1c16c497ed05075bf44a45876d14368eb412ffd",
+    "target_digest": "69a3f2180701e6e8cc26c79cfd8085f206ae2a1095ceb5240df9e66ae32adc96"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Remi Salinas Schmeis"
+    ],
+    "locator": "Question 2.32, printed p. 14 (PDF p. 14); conventions and notation, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Remi Salinas Schmeis posed Question 2.32 on 21 October 2026. The TrureTuring settlement recorded in issue #23817 refutes the full assertion, as witnessed by the fixed Lean theorem D5.S3.ConceptDynamics.DagCompletion.SalinasSchmeisOmegaChainExtensionRefutation.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4. The proof uses a three-element fork and two incompatible admissible extensions.",
+    "revision": "cdd31c85c1339fbb86ea796210231345b41f2cc3",
+    "sha256": "ebebc26556b72990ad187763a1c16c497ed05075bf44a45876d14368eb412ffd"
+  },
+  "source_digest": "ebebc26556b72990ad187763a1c16c497ed05075bf44a45876d14368eb412ffd",
+  "sources": {
+    "README.md": {
+      "sha256": "ebebc26556b72990ad187763a1c16c497ed05075bf44a45876d14368eb412ffd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Order.Hom.Basic\nimport Mathlib.Order.Setoid.Partition\nimport Mathlib.Order.Hom.Set\n\nuniverse u v w\n\n/-- An omega-chain carries the induced order of the poset. -/\ndef SalinasOmegaExtension.IsOmegaChain {P : Type u} [PartialOrder P] (C : Set P) : Prop :=\n  Nonempty (ℕ ≃o C)\n\n/-- The disjoint nonempty parts cover the entire poset. -/\ndef SalinasOmegaExtension.OmegaPartitionable (P : Type u) [PartialOrder P] : Prop :=\n  ∃ D : Set (Set P), Setoid.IsPartition D ∧\n    ∀ C : Set P, C ∈ D → SalinasOmegaExtension.IsOmegaChain C\n\n/-- An extension contains an order-isomorphic copy of the original poset. -/\ndef SalinasOmegaExtension.IsExtension (P : Type u) (Q : Type v) [PartialOrder P] [PartialOrder Q] : Prop :=\n  Nonempty (P ↪o Q)\n\n/-- Salinas Schmeis, Question 2.32. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (P : Type u) (pOrder : PartialOrder P),\n    ∃ (Q : Type v) (qOrder : PartialOrder Q),\n      @SalinasOmegaExtension.IsExtension P Q pOrder qOrder ∧\n      @SalinasOmegaExtension.OmegaPartitionable Q qOrder ∧\n        ∀ (Q' : Type w) (qOrder' : PartialOrder Q'),\n          @SalinasOmegaExtension.IsExtension P Q' pOrder qOrder' →\n          @SalinasOmegaExtension.OmegaPartitionable Q' qOrder' →\n            Nonempty (@OrderEmbedding Q Q' qOrder.toLE qOrder'.toLE)\n",
+    "state": "preparing",
+    "target_digest": "69a3f2180701e6e8cc26c79cfd8085f206ae2a1095ceb5240df9e66ae32adc96"
+  },
+  "target_id": "proposition"
+}

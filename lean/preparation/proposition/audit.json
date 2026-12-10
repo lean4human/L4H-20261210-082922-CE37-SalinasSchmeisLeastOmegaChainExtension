@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty poset and posets with maximal elements are in the quantifier range, as are nonempty infinite posets.",
+      "clause": "base-partial-order",
+      "conclusion": "The existence and comparison clauses must be established for this arbitrary P equipped with its particular order.",
+      "definitions": "Mathlib PartialOrder gives a reflexive, transitive and antisymmetric non-strict order on the chosen carrier, as in the conventions on page 2.",
+      "dependencies": "The base uses Lean's universe-polymorphic types and Mathlib PartialOrder. The question's AC convention adds no separate premise to the base quantifier.",
+      "hypotheses": "Question 2.32 assumes only a poset P and supplies no size bound, no assumption of partitionability, and no restriction on maximal elements of P.",
+      "nonvacuity": "Both the empty order and ordinary finite orders instantiate PartialOrder. The fixed refutation actually instantiates the base with a nonempty finite fork.",
+      "quantifiers": "The affirmative claim ranges universally over a carrier P and each partial order on P, before choosing Q or considering Q'.",
+      "scope_and_credit": "The unqualified base poset is Salinas Schmeis's at the opening of Question 2.32. TrureTuring supplies a later refutation of the whole assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A finite set, the empty set and a chain of reverse-natural order type fail this predicate. Mere countable infinitude of a chain is insufficient.",
+      "clause": "omega-chain-order-type",
+      "conclusion": "Every qualifying subset has exactly the inherited order type omega. Inverting the order isomorphism gives the orientation used in the paper's wording.",
+      "definitions": "The subtype C inherits its ambient order, and the standard order on the naturals has order type omega. The equivalence preserves and reflects that order.",
+      "dependencies": "This predicate uses the natural-number order, the inherited subtype order and Mathlib OrderIso.",
+      "hypotheses": "The ambient carrier has a partial order and C is a subset. A separate chain hypothesis is redundant because the order isomorphism already enforces it.",
+      "nonvacuity": "The full subset of the natural numbers is of this order type under the inherited standard order.",
+      "quantifiers": "The chain predicate applies to a specified subset C of a poset. It asserts existence of an order isomorphism from the naturals onto C.",
+      "scope_and_credit": "Salinas Schmeis specifies the inherited-order convention on page 2. The frozen formalization realizes it literally on the subtype.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty carrier can use the empty family of parts. A nonempty finite carrier admits no such partition because every part has infinitely many points.",
+      "clause": "covering-partition",
+      "conclusion": "Partitionability means full coverage by disjoint omega-chains and is used for both the selected extension and every compared extension.",
+      "definitions": "Setoid.IsPartition expresses that no part is empty and that every point lies in a unique part. These conditions encode coverage and pairwise disjointness.",
+      "dependencies": "The partition uses Mathlib Setoid.IsPartition with sets of subsets and the frozen IsOmegaChain predicate for each member.",
+      "hypotheses": "Each part is tested in the order inherited from the carrier being partitioned. The partition conditions apply to the entire carrier.",
+      "nonvacuity": "The natural-number carrier with its sole part equal to the full carrier is an actual instance of omega-chain partitionability.",
+      "quantifiers": "For each tested ordered carrier, there must exist a single family D of subsets. Every member C of that same family must be an omega-chain.",
+      "scope_and_credit": "The full-partition wording is from Salinas Schmeis's Question 2.32. A cofinal disjoint family alone would give the weaker kind of coverage discussed elsewhere in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty poset embeds into any ordered carrier, and any poset embeds into itself by the identity. A map that makes incomparable elements comparable cannot witness the condition.",
+      "clause": "induced-extension",
+      "conclusion": "The extension condition holds exactly when the target order contains an induced subposet order-isomorphic to the base.",
+      "definitions": "An order embedding preserves and reflects the order. It identifies the base with its range ordered by the relation inherited from the extension.",
+      "dependencies": "The predicate uses Mathlib OrderEmbedding and Nonempty. Its witness is existential and no such witness is a parameter of the conclusion.",
+      "hypotheses": "The base and extension each carry a partial order. The frozen statement represents containment up to an induced copy, which also permits relabeling.",
+      "nonvacuity": "The identity provides examples with nonempty bases, and the fixed upstream declaration uses actual embeddings of the fork into its two test extensions.",
+      "quantifiers": "For a given pair of ordered carriers P and Q, the extension predicate asserts the existence of some order embedding from P to Q.",
+      "scope_and_credit": "The paper uses the word extension without a separate definition. The frozen induced-copy reading agrees with its subposet comparison and with the convention recorded for TrureTuring issue #23817.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the base is already partitionable it is a self-least choice in ordinary set terminology. For a finite nonempty base any qualifying extension is infinite.",
+      "clause": "candidate-admissibility",
+      "conclusion": "The witness must itself be admissible and must satisfy the leastness condition in the rest of the existential scope.",
+      "definitions": "The two candidate predicates require an induced copy of P inside Q and a covering partition of Q into inherited omega-chains.",
+      "dependencies": "This clause uses the frozen IsExtension and OmegaPartitionable predicates at the candidate's partial order.",
+      "hypotheses": "The selected Q must meet both predicates simultaneously with the same partial order qOrder used by the subsequent comparison.",
+      "nonvacuity": "For a singleton base the naturals form an actual admissible extension. The fork in the registered negative result also has admissible extensions.",
+      "quantifiers": "After choosing the arbitrary ordered base, the target existentially selects a carrier Q with its partial order before quantifying over comparison extensions.",
+      "scope_and_credit": "The existence requirement is part of Salinas Schmeis's question. The later negation is of existence with leastness for every base.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An order containing the base but lacking a partition, or a partitionable order that does not contain the base, imposes no comparison obligation.",
+      "clause": "comparison-admissibility",
+      "conclusion": "For every Q' that meets the two conditions, the remaining proof obligation is an embedding of the same previously selected Q into Q'.",
+      "definitions": "The two implication premises jointly restrict the comparison to Q' having an induced copy of the same base and a covering omega-chain partition.",
+      "dependencies": "The repeated IsExtension and OmegaPartitionable definitions refer to Q' with qOrder' and retain the original P with pOrder.",
+      "hypotheses": "The comparison may be used only after establishing both premises on Q'. These premises do not prescribe any distinguished embedding or partition witness.",
+      "nonvacuity": "The fixed theorem records two concrete partitionable extensions of the same fork, both eligible inputs to the universal comparison.",
+      "quantifiers": "For the already selected Q, every carrier Q' and every partial order on it are considered at the comparison universe.",
+      "scope_and_credit": "The universal quantifier and its two conditions come from the explanation of minimal in Salinas Schmeis's Question 2.32.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equimorphic admissible extensions can each satisfy the same leastness relation. No equality, surjectivity on all of Q', or literal inclusion is required.",
+      "clause": "leastness-direction",
+      "conclusion": "The direction is from Q into Q'. This expresses leastness in the order-embedding preorder and requires no unique comparison map.",
+      "definitions": "An order embedding from Q to Q' gives an order isomorphism from Q onto its induced range in Q', which is the specified subposet.",
+      "dependencies": "The explicit order arguments use the LE fields of the chosen PartialOrder structures, and Mathlib OrderEmbedding enforces reflection as well as preservation.",
+      "hypotheses": "The conclusion assumes Q and Q' are admissible extensions of the same ordered P. No requirement that the comparison embedding commute with either embedding of P is imposed.",
+      "nonvacuity": "The comparison is a substantive condition. The registered refutation applies the proposed leastness to two actual extensions and yields a contradiction.",
+      "quantifiers": "For each admissible Q', the existence of one embedding is required. The embedding may vary with Q'.",
+      "scope_and_credit": "The paper defines minimal by this exact direction. The positive statement is frozen, and the pinned TrureTuring theorem supplies its negation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The common Type 0 specialization is included. Arbitrary level assignments are supported by the upstream theorem without identifying candidate and comparison levels.",
+      "clause": "independent-universe-levels",
+      "conclusion": "The order-embedding predicates compare carriers at the indicated independent levels. The pinned claim and its negation use that same family of propositions.",
+      "definitions": "The three levels identify the types of the base, the candidate and the comparison extension. All three carriers remain partially ordered sets.",
+      "dependencies": "Lean universe polymorphism and Mathlib's universe-polymorphic OrderEmbedding let the three carriers occur at different levels.",
+      "hypotheses": "The levels are Lean parameters. There is no equality constraint between them and no additional mathematical hypothesis on a carrier.",
+      "nonvacuity": "The pinned refutation uses lifted copies of its base and comparison orders. The proof citation therefore addresses the universes actually exposed by the frozen target.",
+      "quantifiers": "The Lean declaration is a family at three fixed level parameters. Internally it quantifies over carriers in Type u, Type v and Type w, respectively.",
+      "scope_and_credit": "This is the formal representation used by the frozen target and the TrureTuring claim. The original paper phrases the question in terms of sets and partial orders.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c389a08ca2225b375b4616f73bd07c97992c669aa4cc80a8c04199663dc09803",
+  "repository": "lean4human/L4H-20261210-082922-CE37-SalinasSchmeisLeastOmegaChainExtension",
+  "reviewer_operation": "site-review-aDG0eVwg2Xgdk02PTxx8UxYDIT13HATy_0M6d6Odii0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete question on printed and PDF page 14 against the frozen README and Lean target, and checked its definitions and the AC convention on page 2. The README and target cover an arbitrary base poset, induced-order extension, a full partition into inherited omega-chains, an admissible candidate and every admissible comparison extension. The conclusion requires an order embedding of the candidate into each comparison, with no condition fixing the base images. The frozen universe parameters belong to the Lean translation. The paper poses the affirmative proposition as a question. The independently credited TrureTuring result refutes that entire proposition at the three corresponding parameters.",
+  "source_digest": "ebebc26556b72990ad187763a1c16c497ed05075bf44a45876d14368eb412ffd",
+  "target_id": "proposition"
+}
