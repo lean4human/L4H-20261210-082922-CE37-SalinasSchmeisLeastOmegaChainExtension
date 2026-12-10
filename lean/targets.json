@@ -24,6 +24,30 @@
           "value": "此问考察在序嵌入预序下，每个偏序集是否具有满足定理 2.27 所述划分判据的最小扩张，将链划分问题与序完备化理论联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty base is within scope and permits the empty partition on an empty extension. Posets with maximal elements remain eligible as bases. A nonempty finite poset itself cannot be partitioned into omega-chains.",
+        "correspondence": {
+          "conclusion": "One admissible candidate must order-embed into every admissible comparison extension. The target asks for a proof of this affirmative proposition or a proof of its negation.",
+          "correspondence": "The Lean quantifiers are universal in P, existential in Q and universal in Q prime. The same P is used in both extension predicates and the concluding OrderEmbedding has source Q and target Q prime.",
+          "definitions": "Page 2 supplies the partial-order axioms and inherited omega order type. The frozen statement specifies full partitions and reads a poset extension as an induced order copy of the base.",
+          "hypotheses": "The base may be any poset. The candidate and each admissible comparison extension must both contain the base up to induced order isomorphism and admit a covering omega-chain partition.",
+          "reviewer": "site-review-aDG0eVwg2Xgdk02PTxx8UxYDIT13HATy_0M6d6Odii0",
+          "scope": "The comparison embedding is unrestricted by the base images. The source places the question in its usual choice setting. The Lean carriers have three independent universe parameters.",
+          "source_statement": "Question 2.32 on printed and PDF page 14 asks whether every poset has an extension partitionable into omega-chains that is order-isomorphic to a subposet of each such extension of the same base."
+        },
+        "dependencies": "The positive statement uses the frozen predicates and the Mathlib order, order-map and partition definitions. Its only source-side background convention is the paper’s usual choice setting. The pinned TrureTuring result is cited separately for the negation.",
+        "domains": "The target ranges over ordered carriers in Type u, Type v and Type w, including empty, finite and infinite posets. Part orders are inherited from the carrier.",
+        "evidence": {
+          "audit_sha256": "c1dbdc66fc713840ac7480517d6ec73211efb72a4984485baf4bf83674926092",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c389a08ca2225b375b4616f73bd07c97992c669aa4cc80a8c04199663dc09803"
+        },
+        "nonvacuity": "The naturals provide a partitionable example, and the pinned refutation uses a concrete nonempty base with two actual admissible comparison extensions.",
+        "preparer": "site-publication-cdd31c85c1339fbb86ea796210231345b41f2cc3",
+        "reviewer": "site-review-aDG0eVwg2Xgdk02PTxx8UxYDIT13HATy_0M6d6Odii0",
+        "source_sha256": "ebebc26556b72990ad187763a1c16c497ed05075bf44a45876d14368eb412ffd",
+        "target_digest": "69a3f2180701e6e8cc26c79cfd8085f206ae2a1095ceb5240df9e66ae32adc96"
+      },
       "source": {
         "authors": [
           "Remi Salinas Schmeis"
@@ -34,7 +58,7 @@
         "revision": "cdd31c85c1339fbb86ea796210231345b41f2cc3",
         "sha256": "ebebc26556b72990ad187763a1c16c497ed05075bf44a45876d14368eb412ffd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "69a3f2180701e6e8cc26c79cfd8085f206ae2a1095ceb5240df9e66ae32adc96"
     }
   }
