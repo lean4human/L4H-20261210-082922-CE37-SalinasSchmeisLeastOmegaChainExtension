@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-082922-CE37-SalinasSchmeisLeastOmegaChainExtension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is it true that for every partially ordered set $P$ there exists an extension $Q$ of $P$ admitting a partition into $\\omega$-chains, such that for every extension $Q'$ of $P$ admitting a partition into $\\omega$-chains, $Q$ is order-isomorphic to a subposet of $Q'$?",
+          "title": "Salinas Schmeis Question 2.32 on least omega-chain-partitionable extensions",
+          "value": "The question asks whether every poset has a least extension, in the order-embedding preorder, satisfying the partition criterion of Theorem 2.27. It connects the partition problem with the theory of order completions."
+        },
+        "zh": {
+          "statement": "对于任意偏序集 $P$，是否存在一个可划分为 $\\omega$-链的扩张 $Q$，使得对 $P$ 的每一个可划分为 $\\omega$-链的扩张 $Q'$，$Q$ 都与 $Q'$ 的某个子偏序集序同构？",
+          "title": "Salinas Schmeis 第 2.32 问：可划分为 ω-链的最小偏序扩张",
+          "value": "此问考察在序嵌入预序下，每个偏序集是否具有满足定理 2.27 所述划分判据的最小扩张，将链划分问题与序完备化理论联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Remi Salinas Schmeis"
+        ],
+        "locator": "Question 2.32, printed p. 14 (PDF p. 14); conventions and notation, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Remi Salinas Schmeis posed Question 2.32 on 21 October 2026. The TrureTuring settlement recorded in issue #23817 refutes the full assertion, as witnessed by the fixed Lean theorem D5.S3.ConceptDynamics.DagCompletion.SalinasSchmeisOmegaChainExtensionRefutation.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4. The proof uses a three-element fork and two incompatible admissible extensions.",
+        "revision": "cdd31c85c1339fbb86ea796210231345b41f2cc3",
+        "sha256": "ebebc26556b72990ad187763a1c16c497ed05075bf44a45876d14368eb412ffd"
+      },
+      "state": "preparing",
+      "target_digest": "69a3f2180701e6e8cc26c79cfd8085f206ae2a1095ceb5240df9e66ae32adc96"
+    }
+  }
 }
